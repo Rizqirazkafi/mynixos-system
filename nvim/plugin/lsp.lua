@@ -24,13 +24,11 @@ local on_attach = function(_, bufnr)
 	bufmap("K", vim.lsp.buf.hover)
 	bufmap("E", vim.diagnostic.open_float)
 end
-
--- local capabilities = vim.lsp.protocol.make_client_capabilities()
--- capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
-
-local capabilities = require("cmp_nvim_lsp").default_capabilities(vim.lsp.protocol.make_client_capabilities())
+local capabilities = vim.lsp.protocol.make_client_capabilities()
 capabilities.textDocument.completion.completionItem.snippetSupport = true
+
 require("neodev").setup()
+
 vim.lsp.config("lua_ls", {
 	on_attach = on_attach,
 	capabilities = capabilities,
@@ -57,7 +55,7 @@ vim.lsp.config("texlab", {
 	settings = {
 		texlab = {
 			build = {
-				args = { "-pdf", "-interaction=nonstopmode", "-shell-escape", "-synctex=1", "%f" },
+				args = { "-pdf", "-interaction=nonstopmode", "--shell-escape", "-synctex=1", "%f" },
 				executable = "pdflatex",
 				onSave = true,
 			},
@@ -65,6 +63,11 @@ vim.lsp.config("texlab", {
 			diagnostics = {
 				ignoredPatterns = { "Underfull.*", "Overfull.*" },
 			},
+			chktex = {
+				onEdit = false,
+				onOpenAndSave = true,
+			},
+			diagnosticsDelay = 300,
 			formatterLineLength = 80,
 			latexFormatter = "latexindent",
 			latexindent = {
@@ -74,49 +77,13 @@ vim.lsp.config("texlab", {
 	},
 })
 vim.lsp.config("marksman", {
-	on_attach = on_attach,
-	capabilities = capabilities,
 	single_file_support = true,
 })
--- require("lspconfig").html.setup({
--- 	on_attach = on_attach,
--- 	capabilities = capabilities,
--- 	filetypes = { "php", "html" },
--- 	init_options = {
--- 		configurationSection = { "html", "css", "javascript" },
--- 		embeddedLanguages = { css = true, javascript = true },
--- 	},
--- })
--- require("lspconfig").clangd.setup({
--- 	on_attach = on_attach,
--- 	capabilities = capabilities,
--- 	cmd = {
--- 		"clangd",
--- 		"--header-insertion=never",
--- 	},
--- })
--- require("lspconfig").ansiblels.setup({
--- 	on_attach = on_attach,
--- 	capabilities = capabilities,
--- 	settings = {
--- 		ansible = {
--- 			ansible = {
--- 				path = "ansible",
--- 			},
--- 			executionEnvironment = {
--- 				enabled = false,
--- 			},
--- 			python = {
--- 				interpreterPath = "python",
--- 			},
--- 			validation = {
--- 				enabled = true,
--- 				lint = {
--- 					enabled = true,
--- 					path = "ansible-lint",
--- 				},
--- 			},
--- 		},
--- 	},
--- 	single_file_support = true,
--- })
+vim.lsp.config("html", {
+	capabilities = capabilities,
+	filetypes = { "html", "css", "javascript", "php" },
+})
+vim.lsp.config("css", {
+	capabilities = capabilities,
+})
+vim.lsp.enable({ "lua_ls", "nil_ls", "texlab", "marksman", "intelephense", "html", "css" })
