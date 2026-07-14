@@ -77,7 +77,6 @@
 
   stylix.targets = {
     lightdm.enable = true;
-    lightdm.useWallpaper = ../wallpaper/nixos-wallpaper-catppuccin-mocha.png;
     qt.enable = false;
   };
 
@@ -373,10 +372,13 @@
     flameshot # screenshot tool
     nomacs # image viewer
     pkgs-unstable.gimp3-with-plugins
+    inkscape-with-extensions
+    inkscape-extensions.textext
     pkgs-unstable.yt-dlp
     # Office Suite
     realesrgan-ncnn-vulkan # AI Video Upscale
     texliveFull
+    texlab
     beamerpresenter
     libreoffice-fresh
     # Networking
