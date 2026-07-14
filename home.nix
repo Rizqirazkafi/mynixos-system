@@ -18,14 +18,12 @@
     ./features/alacritty.nix
   ];
 
-  # stylix.targets = {
-  #   xfce.enable = false;
-  #   xfce.fonts.enable = false;
-  #   neovim.enable = true;
-  #   neovim.transparentBackground.main = true;
-  #   rofi.enable = true;
-  #   qt.enable = false;
-  # };
+  stylix.targets = {
+    neovim.enable = true;
+    # neovim.transparentBackground.main = true;
+    rofi.enable = true;
+    qt.enable = false;
+  };
   xdg.enable = true;
   # programs.alacritty.enable = true;
   xdg.mimeApps = {
@@ -47,6 +45,16 @@
       "x-scheme-handler/unknown" = [ "zen-beta.desktop" ];
       "x-scheme-handler/magnet" = [ "transmission-gtk.desktop" ];
     };
+  };
+  xdg.configFile."flatpak/overrides/global" = {
+    text = ''
+      [Context]
+      filesystems=/home/rizqirazkafi/.themes/adw-gtk3:ro;xdg-config/MangoHud:ro;
+
+      [Environment]
+      GTK_THEME=adw-gtk3
+    '';
+    force = true;
   };
 
   # This value determines the Home Manager release that your configuration is
@@ -114,6 +122,7 @@
       stdenv.hostPlatform.system = "x86_64-linux";
     in
     {
+      withPython3 = true;
       enable = true;
 
       package = pkgs.neovim-unwrapped;
@@ -132,15 +141,9 @@
         ccls
         clang-tools
         fd
-        php82Packages.php-codesniffer
-        php82Packages.php-cs-fixer
         vscode-langservers-extracted
-        pkgs.phpactor
         php
-        # nodePackages.intelephense
-        # texlab
-        # ansible-language-server
-        # ansible-lint
+        intelephense
       ];
 
       plugins = with pkgs.vimPlugins; [
@@ -149,6 +152,11 @@
         lazygit-nvim
         plenary-nvim
         nvim-lspconfig
+        {
+          plugin = wrapping-nvim;
+          config = "require('wrapping').setup()";
+          type = "lua";
+        }
         {
           plugin = indent-blankline-nvim;
           config = builtins.readFile ./nvim/plugin/ibl.lua;
@@ -225,6 +233,7 @@
         ncm2-path
         ncm2-bufword
         ncm2-html-subscope
+        vim-latex-live-preview
         {
           plugin = gitsigns-nvim;
           config = builtins.readFile ./nvim/plugin/gitsigns.lua;
@@ -291,6 +300,15 @@
   # programs.alacritty = { enable = true; };
   programs.rofi = {
     enable = true;
+  };
+  programs.vicinae = {
+    enable = true;
+    systemd.enable = true;
+    systemd.autoStart = true;
+    settings = {
+      close_on_focus_loss = true;
+      consider_preedit = true;
+    };
   };
   # gtk = {
   #   enable = true;
