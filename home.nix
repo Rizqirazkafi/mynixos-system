@@ -97,6 +97,8 @@
     XDG_DATA_DIRS = "$XDG_DATA_DIRS:/usr/share:/var/lib/flatpak/exports/share:$HOME/.local/share/flatpak/exports/share";
     CHROME_EXECUTABLE = "google-chrome-stable";
     GSK_RENDERER = "cairo";
+    JAVA_HOME = "${pkgs.jdk21}";
+    # __GLX_VENDOR_LIBRARY_NAME = "mesa";
   };
 
   # Let Home Manager install and manage itself.
