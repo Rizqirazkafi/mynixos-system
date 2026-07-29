@@ -212,6 +212,9 @@
         noDesktop = false;
         enableXfwm = true;
       };
+      cde = {
+        enable = true;
+      };
     };
     displayManager = {
       lightdm = {
@@ -285,7 +288,7 @@
 
   environment.variables = {
     LD_LIBRARY_PATH = "${pkgs.libglvnd}/lib";
-    JAVA_HOME = "${pkgs.jdk17}";
+    JAVA_HOME = "${pkgs.jdk21}";
     # __GLX_VENDOR_LIBRARY_NAME = "mesa";
   };
   environment.etc."distrobox/distrobox.conf".text = ''
@@ -320,6 +323,7 @@
     keepassxc
     # zerotierone
     openvpn
+    proton-vpn
     pkgs-unstable.zoom-us
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     ripgrep
@@ -339,6 +343,7 @@
     gnome-shell
     polkit_gnome
     alacritty
+    persepolis
     # gcc.cc.libgcc
     # gcc_multi
     gcc13
@@ -372,8 +377,8 @@
     flameshot # screenshot tool
     nomacs # image viewer
     pkgs-unstable.gimp3-with-plugins
-    inkscape-with-extensions
-    inkscape-extensions.textext
+    # inkscape-with-extensions
+    # inkscape-extensions.textext
     pkgs-unstable.yt-dlp
     # Office Suite
     realesrgan-ncnn-vulkan # AI Video Upscale
@@ -438,7 +443,8 @@
     # ninja # require for flutter
     # clang # require for flutter
     # pkg-config # require for flutter
-    # jdk17
+    jdk21
+    maven
     zlib
     pkgs-unstable.devenv
     # Education
@@ -453,6 +459,8 @@
     # winetricks
     # xorg.xkill
     # ueberzug
+    ## Security Tool
+    john
   ];
   # programs.kdeconnect.enable = true;
   programs.obs-studio = {
@@ -486,7 +494,7 @@
     };
     # enableNvidia = true;
   };
-  # systemd.services.docker.wantedBy = lib.mkForce [ ];
+  systemd.services.docker.wantedBy = lib.mkForce [ ];
   # virtualisation.virtualbox = {
   #   host = {
   #     enable = true;
@@ -497,7 +505,7 @@
   #   #   #   x11 = true;
   #   #   # };
   # };
-  users.extraGroups.vboxusers.members = [ "rizqirazkafi" ];
+  # users.extraGroups.vboxusers.members = [ "rizqirazkafi" ];
 
   # Swap capslock with Escape and Ctrl key
   services.interception-tools = {
@@ -530,7 +538,7 @@
   networking.firewall.enable = false;
   # services.pipewire.wireplumber.enable = true;
   # Monitor network usage
-  services.vnstat.enable = true;
+  # services.vnstat.enable = true;
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
