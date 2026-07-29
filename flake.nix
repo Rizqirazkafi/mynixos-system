@@ -53,6 +53,11 @@
           doCheck = false;
         });
       };
+      overlay-xinetd = final: prev: {
+        xinetd = prev.xinetd.overrideAttrs (_: {
+          NIX_CFLAGS_COMPILE = "-std=gnu17";
+        });
+      };
       pkgs = import nixpkgs {
         inherit system;
         overlays = [
