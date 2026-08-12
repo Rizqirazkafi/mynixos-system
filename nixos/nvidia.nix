@@ -1,4 +1,11 @@
-{ config, lib, pkgs, pkgs-unstable, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  pkgs-unstable,
+  ...
+}:
+{
   hardware.graphics.enable = true;
   hardware.graphics.enable32Bit = true;
   hardware.graphics.extraPackages = with pkgs; [
@@ -9,7 +16,7 @@
   ];
 
   hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.stable;
-  hardware.nvidia-container-toolkit.enable = true;
+  # hardware.nvidia-container-toolkit.enable = true;
   # hardware.nvidia-container-toolkit.package =
   #   pkgs-unstable.nvidia-container-toolkit;
   services.xserver.videoDrivers = [ "nvidia" ];
@@ -40,10 +47,10 @@
     '';
   };
   hardware.nvidia = {
-    nvidiaPersistenced = true;
+    nvidiaPersistenced = false;
     modesetting.enable = true;
-    powerManagement.enable = false;
-    powerManagement.finegrained = false;
+    powerManagement.enable = true;
+    powerManagement.finegrained = true;
     open = false;
     nvidiaSettings = true;
   };
@@ -56,7 +63,11 @@
   };
   boot.blacklistedKernelModules = [ "nouveau" ];
   boot.initrd.kernelModules = [ "i915" ];
-  boot.kernelParams = [ "intel_iommu=on" "iommu=pt" ];
+  boot.kernelParams = [
+    "intel_iommu=on"
+    "iommu=pt"
+    "nmi_watchdog=0"
+  ];
 
   specialisation.on-the-go.configuration = {
     system.nixos.tags = [ "on-the-go" ];
@@ -76,8 +87,12 @@
       # Remove NVIDIA VGA/3D controller devices
       ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x03[0-9]*", ATTR{power/control}="auto", ATTR{remove}="1"
     '';
-    boot.blacklistedKernelModules =
-      [ "nouveau" "nvidia" "nvidia_drm" "nvidia_modeset" ];
+    boot.blacklistedKernelModules = [
+      "nouveau"
+      "nvidia"
+      "nvidia_drm"
+      "nvidia_modeset"
+    ];
 
     # services.xserver.config = ''
     #   Section "Device"
