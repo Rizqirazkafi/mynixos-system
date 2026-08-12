@@ -1,4 +1,10 @@
-{ config, libs, pkgs, ... }: {
+{
+  config,
+  libs,
+  pkgs,
+  ...
+}:
+{
   services.auto-cpufreq.enable = true;
   services.auto-cpufreq.settings = {
     battery = {
@@ -12,5 +18,9 @@
       turbo = "auto";
       energy_performance_preference = "performance";
     };
+  };
+  powerManagement = {
+    enable = true;
+    powertop.enable = true;
   };
 }
