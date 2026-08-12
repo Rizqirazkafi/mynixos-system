@@ -76,7 +76,7 @@
   stylix.enable = true;
 
   stylix.targets = {
-    lightdm.enable = true;
+    # lightdm.enable = true;
     qt.enable = false;
   };
 
@@ -216,10 +216,19 @@
         enable = true;
       };
     };
-    displayManager = {
-      lightdm = {
-        enable = true;
-        greeters.gtk.enable = true;
+  };
+  services.displayManager = {
+    # lightdm = {
+    #   enable = true;
+    #   greeters.gtk.enable = true;
+    # };
+    ly = {
+      enable = true;
+      settings = {
+        animation = "dur_file";
+        dur_file_path = "${./ly-animation/blackhole-smooth-240x67.dur}";
+        battery_id = "BAT1";
+        full_color = true;
       };
     };
   };
@@ -482,7 +491,7 @@
     enable = true;
     storageDriver = "overlay2";
     daemon.settings = {
-      data-root = "/home/rizqirazkafi/DockerSystem";
+      data-root = "/home/rizqirazkafi/1tb/ISO/docker";
       # features = { cdi = true; };
       # "default-runtime" = "nvidia";
       # "runtimes" = {
