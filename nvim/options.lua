@@ -31,7 +31,7 @@ vim.opt.updatetime = 50
 vim.opt.colorcolumn = "70"
 vim.opt.clipboard = "unnamedplus"
 
-vim.g.mkdp_browser = "zen"
+vim.g.mkdp_browser = "zen-beta"
 vim.g.livepreview_previewer = "zathura"
 vim.g.livepreview_cursorhold_recompile = 0
 vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
