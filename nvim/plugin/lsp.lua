@@ -55,8 +55,8 @@ vim.lsp.config("texlab", {
 	settings = {
 		texlab = {
 			build = {
-				args = { "-pdf", "-interaction=nonstopmode", "--shell-escape", "-synctex=1", "%f" },
-				executable = "pdflatex",
+				args = { "-pdf", "-bibtex", "-interaction=nonstopmode", "--shell-escape", "-synctex=1", "%f" },
+				executable = "latexmk",
 				onSave = true,
 			},
 			completion = { matcher = "fuzzy" },
