@@ -287,8 +287,7 @@
     ];
     packages = with pkgs; [
       inputs.zen-browser.packages."${system}".default
-      # brave
-      firefox
+      # firefox
       # nextcloud-client
       #  thunderbird
     ];
@@ -379,7 +378,6 @@
     # marp-cli
     terminus_font
     terminus_font_ttf
-    dosemu_fonts
     poppins
     jq
     # Graphics and Video
@@ -390,14 +388,14 @@
     # inkscape-extensions.textext
     pkgs-unstable.yt-dlp
     # Office Suite
-    realesrgan-ncnn-vulkan # AI Video Upscale
-    texliveFull
-    texlab
+    # realesrgan-ncnn-vulkan # AI Video Upscale
+    # texliveFull
+    # texlab
     beamerpresenter
     libreoffice-fresh
     # Networking
     # pkgs-unstable.winbox4
-    # scrcpy
+    scrcpy
     nmap
     inetutils
     vnstat # monitor network
@@ -405,7 +403,7 @@
     sshfs
     remmina
     gnomeExtensions.remmina-search-provider
-    pkgs-unstable.distrobox
+    # pkgs-unstable.distrobox
     transmission_4-gtk
     qbittorrent
     # anydesk
@@ -416,7 +414,8 @@
     # Tool for Nvidia
     lshw
     nvtopPackages.nvidia
-    pkgs-unstable.winboat
+    claude-code
+    # pkgs-unstable.winboat
     mediainfo
     # themes
     libsForQt5.qtstyleplugin-kvantum
@@ -469,7 +468,7 @@
     # xorg.xkill
     # ueberzug
     ## Security Tool
-    john
+    # john
   ];
   # programs.kdeconnect.enable = true;
   programs.obs-studio = {
@@ -487,23 +486,23 @@
   ];
 
   # Enable docker with rootles
-  virtualisation.docker = {
-    enable = true;
-    storageDriver = "overlay2";
-    daemon.settings = {
-      data-root = "/home/rizqirazkafi/1tb/ISO/docker";
-      # features = { cdi = true; };
-      # "default-runtime" = "nvidia";
-      # "runtimes" = {
-      #   "nvidia" = {
-      #     # "path" = "/run/current-system/sw/bin/nvidia-container-runtime";
-      #     "runtimeArgs" = [ ];
-      #   };
-      # };
-    };
-    # enableNvidia = true;
-  };
-  systemd.services.docker.wantedBy = lib.mkForce [ ];
+  # virtualisation.docker = {
+  #   enable = true;
+  #   storageDriver = "overlay2";
+  #   daemon.settings = {
+  #     data-root = "/home/rizqirazkafi/1tb/ISO/docker";
+  #     # features = { cdi = true; };
+  #     # "default-runtime" = "nvidia";
+  #     # "runtimes" = {
+  #     #   "nvidia" = {
+  #     #     # "path" = "/run/current-system/sw/bin/nvidia-container-runtime";
+  #     #     "runtimeArgs" = [ ];
+  #     #   };
+  #     # };
+  #   };
+  #   # enableNvidia = true;
+  # };
+  # systemd.services.docker.wantedBy = lib.mkForce [ ];
   # virtualisation.virtualbox = {
   #   host = {
   #     enable = true;
