@@ -86,4 +86,4 @@ vim.lsp.config("html", {
 vim.lsp.config("css", {
 	capabilities = capabilities,
 })
-vim.lsp.enable({ "lua_ls", "nil_ls", "texlab", "marksman", "intelephense", "html", "css" })
+vim.lsp.enable({ "lua_ls", "nil_ls", "texlab", "marksman", "intelephense", "html", "css", "asm_lsp" })
