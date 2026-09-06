@@ -111,7 +111,6 @@
       fanauto = "sudo nbfc set -f 0 -a; sleep 5 && sudo nbfc set -f 1 -a";
       fanhalf = "sudo nbfc set -f 0 -s 50; sleep 5 && sudo nbfc set -f 1 -s 50";
       fanmax = "sudo nbfc set -f 0 -s 100; sleep 6 && sudo nbfc set -f 1 -s 100";
-      labconnect = "sudo pon lab debug dump logfd 2 nodetach";
       lg = "lazygit";
     };
     enableCompletion = true;
@@ -146,6 +145,7 @@
         vscode-langservers-extracted
         php
         intelephense
+        asm-lsp
       ];
 
       plugins = with pkgs.vimPlugins; [
@@ -219,13 +219,13 @@
         telescope-fzf-native-nvim
         # if luasnip broken, use this:
         # https://github.com/nvim-lua/kickstart.nvim/issues/537
-        pkgs-unstable.vimPlugins.luasnip
+        luasnip
 
         # inputs.nixpkgs-legacy.legacyPackages.${pkgs.system}.vimPlugins.luasnip
 
         cmp-buffer
         cmp-nvim-lsp
-        pkgs-unstable.vimPlugins.cmp_luasnip
+        cmp_luasnip
         # cmp-snippy
         friendly-snippets
         # inputs.nixpkgs-legacy.legacyPackages.${pkgs.system}.vimPlugins.friendly-snippets
@@ -271,6 +271,7 @@
               p.tree-sitter-php
               p.tree-sitter-c
               p.tree-sitter-cpp
+              p.tree-sitter-gas # GNU Assembler
             ])
           );
           config = builtins.readFile ./nvim/plugin/treesitter.lua;
