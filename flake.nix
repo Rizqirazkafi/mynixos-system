@@ -3,8 +3,8 @@
 
   nixConfig = {
     substituters = [
-      "https://cache.nixos.org"
       # "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
+      "https://cache.nixos.org"
     ];
   };
 
@@ -20,11 +20,15 @@
     };
     # nix-colors.url = "github:misterio77/nix-colors";
     nbfc-linux = {
-      url = "github:nbfc-linux/nbfc-linux";
-      # inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nbfc-linux/nbfc-linux?dir=pkgbuilds/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix.url = "github:danth/stylix/release-26.05";
     own-texlive.url = "github:nixos/nixpkgs/bf8462aeba50cc753971480f613fbae0747cffc0";
+    antigravity-nix = {
+      url = "github:jacopone/antigravity-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -67,11 +71,15 @@
         config = {
           allowUnfree = true;
           android_sdk.accept_license = true;
+          permittedInsecurePackages = [ "electron-40.10.5" ];
         };
       };
       pkgs-unstable = import nixpkgs-unstable {
         inherit system;
         config.allowUnfree = true;
+        config = {
+          permittedInsecurePackages = [ "electron-40.10.5" ];
+        };
       };
 
     in
