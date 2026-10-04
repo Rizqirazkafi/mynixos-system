@@ -110,7 +110,7 @@
 
   networking.hostName = "nixos-laptop"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
+  # boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
 
   # networking.hosts = {
   #   "127.0.0.1" = [ "phpdemo.local" "myhome.local" "moodle.local" ];
@@ -138,13 +138,14 @@
   # Enable legacy PPTP module
   # services.pptpd.enable = true;
   services.power-profiles-daemon.enable = false;
+  # services.sunshine = {
+  #   enable = true;
+  # };
   # Enable bluetooth
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
   services.blueman.enable = true;
   _class = "nixos";
-  location.latitude = -7.2;
-  location.longitude = 112.7;
 
   # Jellyfin
   # services.jellyfin = {
@@ -162,6 +163,8 @@
   # services.zerotierone.port = 9993;
   # systemd.services.zerotierone.wantedBy = lib.mkForce [ ];
   services.tailscale.enable = true;
+  services.ratbagd.enable = true; # for piper mouse config
+  services.input-remapper.enable = true;
 
   # Set your time zone.
   time.timeZone = "Asia/Jakarta";
@@ -211,9 +214,6 @@
         enable = true;
         noDesktop = false;
         enableXfwm = true;
-      };
-      cde = {
-        enable = true;
       };
     };
   };
@@ -295,8 +295,8 @@
   };
 
   environment.variables = {
-    LD_LIBRARY_PATH = "${pkgs.libglvnd}/lib";
-    JAVA_HOME = "${pkgs.jdk21}";
+    # LD_LIBRARY_PATH = "${pkgs.libglvnd}/lib";
+    # JAVA_HOME = "${pkgs.jdk21}";
     # __GLX_VENDOR_LIBRARY_NAME = "mesa";
   };
   environment.etc."distrobox/distrobox.conf".text = ''
@@ -332,7 +332,6 @@
     # zerotierone
     openvpn
     proton-vpn
-    pkgs-unstable.zoom-us
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     ripgrep
     htop
@@ -341,6 +340,7 @@
     stow
     lm_sensors
     arandr
+    piper # for mouse config
     wget
     interception-tools
     git
@@ -354,23 +354,22 @@
     persepolis
     # gcc.cc.libgcc
     # gcc_multi
-    gcc13
-    boost
+    # gcc13
+    # boost
     i3
     i3status
     libnotify # Notification daemon
     playerctl
     pamixer
-    rofi
-    google-chrome
+    # rofi
     pkgs-unstable.picom
     nitrogen
     bridge-utils
     libvirt
-    pkgs-unstable.pcmanfm
+    # pkgs-unstable.pcmanfm
     vlc
     # ffmpeg
-    (pkgs.ffmpeg.override { withNvenc = true; })
+    # (pkgs.ffmpeg.override { withNvenc = true; })
     mpv
     # mplayer
     zathura
@@ -383,14 +382,14 @@
     # Graphics and Video
     flameshot # screenshot tool
     nomacs # image viewer
-    pkgs-unstable.gimp3-with-plugins
+    # pkgs-unstable.gimp3-with-plugins
     # inkscape-with-extensions
     # inkscape-extensions.textext
     pkgs-unstable.yt-dlp
     # Office Suite
     # realesrgan-ncnn-vulkan # AI Video Upscale
-    # texliveFull
-    # texlab
+    texliveFull
+    texlab
     beamerpresenter
     libreoffice-fresh
     # Networking
@@ -399,38 +398,42 @@
     nmap
     inetutils
     vnstat # monitor network
-    dynamips
-    sshfs
+    # dynamips
+    # sshfs
     remmina
+    # moonlight-qt
     gnomeExtensions.remmina-search-provider
     # pkgs-unstable.distrobox
-    transmission_4-gtk
-    qbittorrent
+    # transmission_4-gtk
+    # qbittorrent
     # anydesk
     # rclone
     # Add polkit for distrobox
-    zenity
+    # zenity
     xhost
     # Tool for Nvidia
     lshw
     nvtopPackages.nvidia
     claude-code
+    pkgs-unstable.opencode
+    inputs.antigravity-nix.packages."x86_64-linux".default
+    inputs.antigravity-nix.packages."x86_64-linux".google-antigravity-cli
     # pkgs-unstable.winboat
-    mediainfo
+    # mediainfo
     # themes
-    libsForQt5.qtstyleplugin-kvantum
-    libsForQt5.qt5ct
-    libsForQt5.qt5.wrapQtAppsHook
-    libsForQt5.qt5.qtbase
+    # libsForQt5.qtstyleplugin-kvantum
+    # libsForQt5.qt5ct
+    # libsForQt5.qt5.wrapQtAppsHook
+    # libsForQt5.qt5.qtbase
     # theme-obsidian2
     # Programming and stuff
     # go
     # gofumpt
     # nasm
-    gnumake
+    # gnumake
     # Audio
     easyeffects
-    qpwgraph
+    # qpwgraph
     pavucontrol
     # Development
     # pkgs.nixgl.nixGLNvidia
@@ -441,7 +444,7 @@
     #   abiVersion = "x86_64"; # armeabi-v7a, mips, x86_64
     #   systemImageType = "google_apis_playstore";
     # })
-    weston
+    # weston
     wl-clipboard
     libX11
     libX11.dev
@@ -451,8 +454,8 @@
     # ninja # require for flutter
     # clang # require for flutter
     # pkg-config # require for flutter
-    jdk21
-    maven
+    # jdk21
+    # maven
     zlib
     pkgs-unstable.devenv
     # Education
@@ -524,6 +527,7 @@
         DEVICE:
           EVENTS:
             EV_KEY: [KEY_CAPSLOCK, KEY_ESC]
+      - JOB: 
     '';
   };
 
@@ -581,12 +585,12 @@
     "application/octet-stream" = "cisco-pt8.desktop.desktop";
     "image/jpeg" = [ "org.nomacs.ImageLounge.desktop" ];
     "image/png" = [ "org.nomacs.ImageLounge.desktop" ];
-    "video/mp4" = [ "vlc.desktop" ];
-    "video/x-matroska" = [ "vlc.desktop" ]; # MKV
-    "video/avi" = [ "vlc.desktop" ];
-    "video/mpeg" = [ "vlc.desktop" ];
-    "video/webm" = [ "vlc.desktop" ];
-    "video/ogg" = [ "vlc.desktop" ];
+    "video/mp4" = [ "mpv.desktop" ];
+    "video/x-matroska" = [ "mpv.desktop" ]; # MKV
+    "video/avi" = [ "mpv.desktop" ];
+    "video/mpeg" = [ "mpv.desktop" ];
+    "video/webm" = [ "mpv.desktop" ];
+    "video/ogg" = [ "mpv.desktop" ];
     "application/pdf" = [ "org.pwmt.zathura-pdf-mupdf.desktop" ];
     "x-scheme-handler/http" = [ "zen-beta.desktop" ];
     "x-scheme-handler/https" = [ "zen-beta.desktop" ];
