@@ -26,18 +26,30 @@
   };
   xdg.enable = true;
   # programs.alacritty.enable = true;
+  programs.mpv = {
+    enable = true;
+    bindings = {
+      "l" = "seek 10";
+      "h" = "seek -10";
+      "k" = "add volume 10";
+      "j" = "add volume -10";
+    };
+    config = {
+      mute = true;
+    };
+  };
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
       "text/html" = [ "zen-beta.desktop" ];
       "image/jpeg" = [ "org.nomacs.ImageLounge.desktop" ];
       "image/png" = [ "org.nomacs.ImageLounge.desktop" ];
-      "video/mp4" = [ "vlc.desktop" ];
-      "video/x-matroska" = [ "vlc.desktop" ]; # MKV
-      "video/avi" = [ "vlc.desktop" ];
-      "video/mpeg" = [ "vlc.desktop" ];
-      "video/webm" = [ "vlc.desktop" ];
-      "video/ogg" = [ "vlc.desktop" ];
+      "video/mp4" = [ "mpv.desktop" ];
+      "video/x-matroska" = [ "mpv.desktop" ]; # MKV
+      "video/avi" = [ "mpv.desktop" ];
+      "video/mpeg" = [ "mpv.desktop" ];
+      "video/webm" = [ "mpv.desktop" ];
+      "video/ogg" = [ "mpv.desktop" ];
       "application/pdf" = [ "org.pwmt.zathura-pdf-mupdf.desktop" ];
       "default-web-browser" = [ "zen-beta.desktop" ];
       "x-scheme-handler/http" = [ "zen-beta.desktop" ];
