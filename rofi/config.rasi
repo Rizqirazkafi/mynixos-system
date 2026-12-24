@@ -1,0 +1,143 @@
+/* MS-DOS / Turbo Vision Rofi Theme */
+
+configuration {
+    modi: "drun,run,window";
+    show-icons: false;
+    display-drun: "[=] APPS >";
+    display-run: "[=] RUN >";
+    display-window: "[=] WIN >";
+    drun-display-format: "{name}";
+    font: "More Perfect DOS VGA 12";
+}
+
+* {
+    dos-blue:       #000a7e;
+    dos-navy:       #000658;
+    dos-teal:       #008b8b;
+    dos-teal-dark:  #006368;
+    dos-silver:     #c0c0c0;
+    dos-white:      #ffffff;
+    dos-fg:         #eeeeee;
+    dos-black:      #000000;
+    dos-yellow:     #ffff55;
+    dos-cyan:       #55ffff;
+    dos-red:        #aa0000;
+
+    background-color: transparent;
+    text-color:       @dos-fg;
+    margin:           0px;
+    padding:          0px;
+    spacing:          0px;
+}
+
+window {
+    location:         center;
+    width:            560px;
+    background-color: @dos-blue;
+    border:           4px solid;
+    border-color:     @dos-teal;
+    border-radius:    0px;
+    padding:          0px;
+}
+
+mainbox {
+    background-color: @dos-blue;
+    children:         [ inputbar, listview, mode-switcher ];
+    spacing:          0px;
+}
+
+inputbar {
+    background-color: @dos-teal;
+    text-color:       @dos-white;
+    padding:          4px 8px;
+    spacing:          8px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    background-color: @dos-teal;
+    text-color:       @dos-white;
+    padding:          2px 4px;
+}
+
+entry {
+    background-color: @dos-navy;
+    text-color:       @dos-white;
+    placeholder:      "Type command...";
+    placeholder-color: #6688cc;
+    padding:          2px 6px;
+    cursor:           text;
+}
+
+listview {
+    background-color: @dos-blue;
+    lines:            10;
+    columns:          1;
+    fixed-height:     true;
+    scrollbar:        true;
+    padding:          6px 8px;
+    spacing:          2px;
+    border:           1px 0px 1px 0px solid;
+    border-color:     @dos-teal;
+}
+
+scrollbar {
+    width:            8px;
+    background-color: @dos-navy;
+    handle-color:     @dos-silver;
+    handle-width:     8px;
+    margin:           0px 0px 0px 6px;
+}
+
+element {
+    background-color: @dos-blue;
+    text-color:       @dos-fg;
+    padding:          2px 6px;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: @dos-blue;
+    text-color:       @dos-fg;
+}
+
+element selected.normal,
+element selected.active {
+    background-color: @dos-silver;
+    text-color:       @dos-black;
+}
+
+element normal.active,
+element alternate.active {
+    background-color: @dos-teal-dark;
+    text-color:       @dos-yellow;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    background-color: @dos-red;
+    text-color:       @dos-yellow;
+}
+
+element-text {
+    background-color: inherit;
+    text-color:       inherit;
+    vertical-align:   0.5;
+}
+
+mode-switcher {
+    background-color: @dos-silver;
+    padding:          2px 4px;
+    spacing:          4px;
+}
+
+button {
+    background-color: @dos-silver;
+    text-color:       @dos-black;
+    padding:          2px 8px;
+}
+
+button selected {
+    background-color: @dos-blue;
+    text-color:       @dos-white;
+}
