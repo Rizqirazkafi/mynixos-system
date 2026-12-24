@@ -16,16 +16,36 @@
   imports = [
     #list of inputs
     ./features/alacritty.nix
+    inputs.zen-browser.homeModules.beta
+    # ./features/hyprland/hyprland.nix
   ];
 
   stylix.targets = {
     neovim.enable = true;
     # neovim.transparentBackground.main = true;
-    rofi.enable = true;
+    # rofi.enable = true;
     qt.enable = false;
+    yazi.enable = true;
+    kitty.enable = true;
+    zen-browser = {
+      enable = true;
+      # profileNames = [ "Default Profile" ];
+      # Set to false if you only want fonts and NOT Stylix's color theme on Zen UI:
+      # enableCss = false;
+    };
+  };
+  programs.zen-browser = {
+    enable = true;
   };
   xdg.enable = true;
   # programs.alacritty.enable = true;
+  programs.kitty = {
+    enable = true;
+  };
+  programs.zoxide = {
+    enable = true;
+    enableBashIntegration = true;
+  };
   programs.mpv = {
     enable = true;
     bindings = {
@@ -38,6 +58,7 @@
       mute = true;
     };
   };
+  programs.yazi.enable = true;
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
@@ -155,9 +176,6 @@
         clang-tools
         fd
         vscode-langservers-extracted
-        php
-        intelephense
-        asm-lsp
       ];
 
       plugins = with pkgs.vimPlugins; [
@@ -263,7 +281,7 @@
           config = builtins.readFile ./nvim/plugin/lualine.lua;
           type = "lua";
         }
-        markdown-preview-nvim
+        render-markdown-nvim
         typst-preview-nvim
         {
           plugin = (
@@ -277,13 +295,8 @@
               p.tree-sitter-javascript
               p.tree-sitter-markdown
               p.tree-sitter-html
-              p.tree-sitter-css
-              # p.tree-sitter-arduino
-              p.tree-sitter-dart
-              p.tree-sitter-php
               p.tree-sitter-c
               p.tree-sitter-cpp
-              p.tree-sitter-gas # GNU Assembler
             ])
           );
           config = builtins.readFile ./nvim/plugin/treesitter.lua;
@@ -306,64 +319,14 @@
       source = ./picom;
       recursive = true;
     };
+    ".config/rofi/config.rasi".source = ./rofi/config.rasi;
+    ".zen/f1wrjqfl.Default Profile/user.js".source = ./zen/user.js;
+    ".zen/f1wrjqfl.Default Profile/chrome/userChrome.css".source = ./zen/userChrome.css;
+    ".zen/f1wrjqfl.Default Profile/chrome/userContent.css".source = ./zen/userContent.css;
   };
 
   xsession = {
     enable = true;
   };
   fonts.fontconfig.enable = true;
-  # programs.alacritty = { enable = true; };
-  programs.rofi = {
-    enable = true;
-  };
-  programs.vicinae = {
-    enable = true;
-    systemd.enable = true;
-    systemd.autoStart = true;
-    settings = {
-      close_on_focus_loss = true;
-      consider_preedit = true;
-    };
-  };
-  # gtk = {
-  #   enable = true;
-  #   font.name = "TerminessNerdFont-Regular";
-  #   font.package = pkgs.terminus_font;
-  #   font.size = 14;
-  # };
-  #
-  # qt = {
-  #   enable = true;
-  #   style.name = "kvantum";
-  #   platformTheme.name = "kvantum";
-  #   style.catppuccin = { enable = true; };
-  # };
-
-  # catppuccin = {
-  #   enable = true;
-  #   flavor = "mocha";
-  #   accent = "lavender";
-  #   nvim = {
-  #     enable = true;
-  #     flavor = "mocha";
-  #   };
-  #   rofi = {
-  #     enable = true;
-  #     flavor = "mocha";
-  #   };
-  #   kvantum = {
-  #     enable = true;
-  #     apply = true;
-  #     flavor = "mocha";
-  #     accent = "lavender";
-  #   };
-  #   gtk = {
-  #     enable = true;
-  #     flavor = "mocha";
-  #     icon.enable = true;
-  #     icon.flavor = "mocha";
-  #     icon.accent = "lavender";
-  #   };
-  # };
-
 }
