@@ -1,0 +1,204 @@
+/* MS-DOS / Turbo Vision Theme for Zen Browser */
+
+:root {
+  --dos-blue:      #000a7e;
+  --dos-navy:      #000658;
+  --dos-teal:      #008b8b;
+  --dos-teal-dark: #006368;
+  --dos-silver:    #c0c0c0;
+  --dos-white:     #ffffff;
+  --dos-fg:        #eeeeee;
+  --dos-black:     #000000;
+  --dos-cyan:      #55ffff;
+  --dos-yellow:    #ffff55;
+
+  --zen-colors-primary:                   var(--dos-navy) !important;
+  --zen-primary-color:                    var(--dos-teal) !important;
+  --zen-colors-secondary:                 var(--dos-navy) !important;
+  --zen-colors-tertiary:                  var(--dos-blue) !important;
+  --zen-colors-border:                    var(--dos-teal) !important;
+  --zen-main-browser-background:          var(--dos-blue) !important;
+  --zen-main-browser-background-toolbar:  var(--dos-blue) !important;
+  --zen-themed-toolbar-bg:                var(--dos-blue) !important;
+  --zen-themed-toolbar-bg-transparent:    var(--dos-blue) !important;
+  --zen-toolbar-background:               var(--dos-blue) !important;
+  --zen-browser-background:               var(--dos-blue) !important;
+  --zen-webview-border-radius:            0px !important;
+  --zen-border-radius:                    0px !important;
+  --zen-element-separation:               4px !important;
+
+  --toolbar-bgcolor:                      var(--dos-blue) !important;
+  --toolbar-color:                        var(--dos-fg) !important;
+  --lwt-text-color:                       var(--dos-fg) !important;
+  --toolbar-field-background-color:       var(--dos-navy) !important;
+  --toolbar-field-color:                  var(--dos-white) !important;
+  --toolbar-field-focus-background-color: var(--dos-navy) !important;
+  --toolbar-field-focus-color:            var(--dos-white) !important;
+  --toolbar-field-border-color:           var(--dos-teal) !important;
+  --toolbar-field-focus-border-color:     var(--dos-cyan) !important;
+  --toolbarbutton-icon-fill:              var(--dos-fg) !important;
+  --toolbarbutton-hover-background:       var(--dos-teal) !important;
+  --toolbarbutton-active-background:      var(--dos-silver) !important;
+  --tab-selected-bgcolor:                 var(--dos-silver) !important;
+  --tab-selected-textcolor:               var(--dos-black) !important;
+  --arrowpanel-background:                var(--dos-blue) !important;
+  --arrowpanel-color:                     var(--dos-fg) !important;
+  --arrowpanel-border-color:              var(--dos-teal) !important;
+  --panel-background:                     var(--dos-blue) !important;
+  --panel-color:                          var(--dos-fg) !important;
+  --sidebar-background-color:             var(--dos-blue) !important;
+  --sidebar-text-color:                   var(--dos-fg) !important;
+  --lwt-sidebar-background-color:         var(--dos-blue) !important;
+  --lwt-sidebar-text-color:               var(--dos-fg) !important;
+  --tab-border-radius:                    0px !important;
+  --toolbarbutton-border-radius:          0px !important;
+}
+
+/* Crisp DOS font & sharp 90-degree corners everywhere */
+* {
+  font-family: "More Perfect DOS VGA", monospace !important;
+  border-radius: 0px !important;
+}
+
+/* Main window & sidebar */
+#main-window,
+#navigator-toolbox,
+#zen-sidebar-top-buttons,
+#zen-sidebar-bottom-buttons,
+#zen-main-app-wrapper,
+#zen-appcontent-wrapper,
+#sidebar-box,
+#sidebar-header {
+  background-color: var(--dos-blue) !important;
+  color: var(--dos-fg) !important;
+}
+
+/* Teal frame around the web content area */
+#zen-tabbox-wrapper,
+#tabbrowser-tabbox,
+browser[type="content"] {
+  border-radius: 0px !important;
+}
+
+#tabbrowser-tabpanels {
+  border: 2px solid var(--dos-teal) !important;
+  background-color: var(--dos-navy) !important;
+}
+
+/* URL bar */
+#urlbar-background {
+  background-color: var(--dos-navy) !important;
+  border: 2px solid var(--dos-teal) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background,
+#urlbar[open] > #urlbar-background {
+  border-color: var(--dos-cyan) !important;
+  background-color: var(--dos-navy) !important;
+}
+
+#urlbar-input,
+#urlbar-scheme {
+  color: var(--dos-white) !important;
+}
+
+#urlbar-input::selection {
+  background-color: var(--dos-silver) !important;
+  color: var(--dos-black) !important;
+}
+
+.urlbarView {
+  background-color: var(--dos-blue) !important;
+  border-top: 1px solid var(--dos-teal) !important;
+}
+
+.urlbarView-row[selected] {
+  background-color: var(--dos-silver) !important;
+  color: var(--dos-black) !important;
+}
+
+.urlbarView-row[selected] .urlbarView-title,
+.urlbarView-row[selected] .urlbarView-url,
+.urlbarView-row[selected] .urlbarView-action {
+  color: var(--dos-black) !important;
+}
+
+.urlbarView-url {
+  color: var(--dos-cyan) !important;
+}
+
+/* Tabs: DOS silver highlight for selected tab, teal for hover */
+.tabbrowser-tab .tab-background {
+  border-radius: 0px !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+.tabbrowser-tab:hover:not([selected="true"]) .tab-background {
+  background-color: var(--dos-teal) !important;
+  border-color: var(--dos-cyan) !important;
+}
+
+.tabbrowser-tab:hover:not([selected="true"]) .tab-label,
+.tabbrowser-tab:hover:not([selected="true"]) .tab-close-button {
+  color: var(--dos-white) !important;
+  fill: var(--dos-white) !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-background {
+  background-color: var(--dos-silver) !important;
+  border: 1px solid var(--dos-white) !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-label,
+.tabbrowser-tab[selected="true"] .tab-icon-image,
+.tabbrowser-tab[selected="true"] .tab-close-button {
+  color: var(--dos-black) !important;
+  fill: var(--dos-black) !important;
+}
+
+/* Workspace / bottom strip styled like DOS bar */
+#zen-workspaces-button {
+  background-color: var(--dos-teal) !important;
+  color: var(--dos-white) !important;
+  border: 1px solid var(--dos-cyan) !important;
+}
+
+/* Context menus & popups */
+menupopup,
+panel {
+  --panel-background: var(--dos-blue) !important;
+  --panel-color: var(--dos-fg) !important;
+  --panel-border-color: var(--dos-teal) !important;
+  --panel-border-radius: 0px !important;
+}
+
+menupopup {
+  border: 2px solid var(--dos-teal) !important;
+  background-color: var(--dos-blue) !important;
+}
+
+menu,
+menuitem {
+  color: var(--dos-fg) !important;
+  border-radius: 0px !important;
+}
+
+menu[_moz-menuactive="true"],
+menuitem[_moz-menuactive="true"] {
+  background-color: var(--dos-silver) !important;
+  color: var(--dos-black) !important;
+}
+
+menuseparator {
+  border-color: var(--dos-teal) !important;
+}
+
+/* Findbar */
+findbar {
+  background-color: var(--dos-silver) !important;
+  color: var(--dos-black) !important;
+  border-top: 2px solid var(--dos-teal) !important;
+}

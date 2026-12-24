@@ -1,0 +1,33 @@
+/* MS-DOS / Turbo Vision styling for Zen internal pages */
+
+@-moz-document url("about:newtab"),
+               url("about:home"),
+               url("about:blank"),
+               url-prefix("about:preferences"),
+               url-prefix("about:addons"),
+               url-prefix("about:config") {
+  :root {
+    --newtab-background-color:           #000a7e !important;
+    --newtab-background-color-secondary: #000658 !important;
+    --newtab-text-primary-color:         #eeeeee !important;
+    --newtab-primary-action-background:  #008b8b !important;
+    --in-content-page-background:        #000a7e !important;
+    --in-content-box-background:         #000658 !important;
+    --in-content-box-border-color:       #008b8b !important;
+    --in-content-page-color:             #eeeeee !important;
+    --in-content-text-color:             #eeeeee !important;
+    --in-content-accent-color:           #55ffff !important;
+    --in-content-primary-button-background: #008b8b !important;
+    --in-content-primary-button-text-color: #ffffff !important;
+  }
+
+  * {
+    font-family: "More Perfect DOS VGA", monospace !important;
+    border-radius: 0px !important;
+  }
+
+  body {
+    background-color: #000a7e !important;
+    color: #eeeeee !important;
+  }
+}
