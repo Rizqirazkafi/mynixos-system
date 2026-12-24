@@ -13,6 +13,20 @@
   ...
 }:
 
+let
+  morePerfectDosVga = pkgs.stdenvNoCC.mkDerivation {
+    pname = "more-perfect-dos-vga";
+    version = "1.0";
+    src = pkgs.fetchurl {
+      url = "https://laemeur.sdf.org/fonts/MorePerfectDOSVGA.ttf";
+      hash = "sha256-97DQdPCKur54H45t4YH6rtQX0/7jFow6vDwXeqv3is0=";
+    };
+    dontUnpack = true;
+    installPhase = ''
+      install -Dm644 "$src" "$out/share/fonts/truetype/MorePerfectDOSVGA.ttf"
+    '';
+  };
+in
 {
   imports = [
     # Include the results of the hardware scan.
@@ -22,7 +36,7 @@
     ./nvidia.nix
     # ./nvidia-powersave.nix
     ./virt-manager.nix
-    # ./virtualbox.nix
+    ./virtualbox.nix
     ./file-system.nix
     # ./overlays.nix
     ./auto-cpufreq.nix
@@ -51,8 +65,10 @@
   };
   programs.tmux = {
     enable = true;
+    package = pkgs.tmux.override { withSixel = true; };
     extraConfig = ''
-      set -g default-terminal "tmux-256color"
+      set -g allow-passthrough on
+      set -as terminal-features ",*:sixel"
       set-option -sa terminal-overrides ",xterm*:Tc"
       set-option -sa terminal-overrides ",alacritty:RGB"
       unbind C-b
@@ -68,22 +84,50 @@
       sensible
       vim-tmux-navigator
     ];
-    terminal = "screen-256color";
   };
 
-  stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/ayu-dark.yaml";
+  stylix.polarity = "dark";
+  stylix.base16Scheme = {
+    scheme = "DOS Blue";
+    author = "Classic CGA/VGA";
+    base00 = "000a7e"; # Deep DOS royal blue background (matches vim/btop panels)
+    base01 = "000658"; # Darker navy status bars / sidebars
+    base02 = "007a7a"; # Classic DOS teal selection highlight
+    base03 = "6688cc"; # Comments / muted blue-gray
+    base04 = "c0c0c0"; # Classic DOS light gray
+    base05 = "eeeeee"; # Default foreground
+    base06 = "ffffff"; # Bright white
+    base07 = "ffffff";
+    base08 = "ff5555"; # CGA bright red
+    base09 = "ffaa00"; # Amber / orange
+    base0A = "ffff55"; # CGA bright yellow
+    base0B = "77e5b5"; # DOS mint-green (matches btop graph accent)
+    base0C = "55ffff"; # CGA bright cyan
+    base0D = "55aaff"; # Bright sky blue
+    base0E = "ff55ff"; # CGA bright magenta
+    base0F = "008080"; # Classic DOS teal
+  };
 
   stylix.enable = true;
 
   stylix.targets = {
     # lightdm.enable = true;
     qt.enable = false;
+    gtk.enable = true;
+    gtksourceview.enable = true;
+  };
+
+  stylix.icons = {
+    enable = true;
+    package = pkgs.chicago95;
+    dark = "Chicago95";
+    light = "Chicago95";
   };
 
   stylix.fonts = {
     monospace = {
-      package = pkgs.nerd-fonts.terminess-ttf;
-      name = "Terminess Nerd Font";
+      package = morePerfectDosVga;
+      name = "More Perfect DOS VGA";
     };
   };
 
@@ -147,21 +191,6 @@
   services.blueman.enable = true;
   _class = "nixos";
 
-  # Jellyfin
-  # services.jellyfin = {
-  #   enable = true;
-  #   openFirewall = true;
-  #
-  # };
-
-  # Enable OSPF on virbr0 interface
-  # services.frr.ospfd = { enable = true; };
-
-  # systemd.services.frr.wantedBy = lib.mkForce [ ];
-  # Enable zerotier
-  # services.zerotierone.enable = true;
-  # services.zerotierone.port = 9993;
-  # systemd.services.zerotierone.wantedBy = lib.mkForce [ ];
   services.tailscale.enable = true;
   services.ratbagd.enable = true; # for piper mouse config
   services.input-remapper.enable = true;
@@ -203,6 +232,10 @@
           i3lock # default i3 screen locker
           i3blocks # if you are planning on using i3blocks over i3status
           devour # swallow window
+          xwinwrap
+          xsecurelock
+          pkgs-unstable.mpvpaper
+          rofi
         ];
         updateSessionEnvironment = true;
       };
@@ -286,10 +319,7 @@
       "adbusers"
     ];
     packages = with pkgs; [
-      inputs.zen-browser.packages."${system}".default
-      # firefox
-      # nextcloud-client
-      #  thunderbird
+      # inputs.zen-browser.packages."${system}".default
     ];
     # homeM"755";
   };
@@ -299,9 +329,9 @@
     # JAVA_HOME = "${pkgs.jdk21}";
     # __GLX_VENDOR_LIBRARY_NAME = "mesa";
   };
-  environment.etc."distrobox/distrobox.conf".text = ''
-    container_additional_volumes="/nix/store:/nix/store:ro /etc/profiles/per-user:/etc/profiles/per-user:ro /etc/static/profiles/per-user:/etc/static/profiles/per-user:ro"
-  '';
+  # environment.etc."distrobox/distrobox.conf".text = ''
+  #   container_additional_volumes="/nix/store:/nix/store:ro /etc/profiles/per-user:/etc/profiles/per-user:ro /etc/static/profiles/per-user:/etc/static/profiles/per-user:ro"
+  # '';
   programs.bash.shellInit = ''
     export LS_COLORS+=":ow=01;33";
   '';
@@ -358,12 +388,15 @@
     # boost
     i3
     i3status
+    i3status-rust
     libnotify # Notification daemon
     playerctl
     pamixer
+    # HYPRLAND
+    brightnessctl
     # rofi
     pkgs-unstable.picom
-    nitrogen
+    feh
     bridge-utils
     libvirt
     # pkgs-unstable.pcmanfm
@@ -373,7 +406,10 @@
     mpv
     # mplayer
     zathura
-    ranger
+    yazi
+    fzf
+    pkgs-unstable.presenterm
+    pandoc
     # marp-cli
     terminus_font
     terminus_font_ttf
@@ -382,83 +418,35 @@
     # Graphics and Video
     flameshot # screenshot tool
     nomacs # image viewer
-    # pkgs-unstable.gimp3-with-plugins
-    # inkscape-with-extensions
-    # inkscape-extensions.textext
     pkgs-unstable.yt-dlp
     # Office Suite
-    # realesrgan-ncnn-vulkan # AI Video Upscale
     texliveFull
     texlab
+    pkgs-unstable.mendeley
     beamerpresenter
-    libreoffice-fresh
+    libreoffice
     # Networking
-    # pkgs-unstable.winbox4
     scrcpy
     nmap
     inetutils
     vnstat # monitor network
-    # dynamips
-    # sshfs
     remmina
-    # moonlight-qt
     gnomeExtensions.remmina-search-provider
-    # pkgs-unstable.distrobox
-    # transmission_4-gtk
-    # qbittorrent
-    # anydesk
-    # rclone
-    # Add polkit for distrobox
-    # zenity
     xhost
     # Tool for Nvidia
     lshw
     nvtopPackages.nvidia
-    claude-code
-    pkgs-unstable.opencode
     inputs.antigravity-nix.packages."x86_64-linux".default
     inputs.antigravity-nix.packages."x86_64-linux".google-antigravity-cli
-    # pkgs-unstable.winboat
-    # mediainfo
-    # themes
-    # libsForQt5.qtstyleplugin-kvantum
-    # libsForQt5.qt5ct
-    # libsForQt5.qt5.wrapQtAppsHook
-    # libsForQt5.qt5.qtbase
-    # theme-obsidian2
-    # Programming and stuff
-    # go
-    # gofumpt
-    # nasm
-    # gnumake
     # Audio
     easyeffects
-    # qpwgraph
     pavucontrol
     # Development
-    # pkgs.nixgl.nixGLNvidia
-    # pkgs-unstable.android-studio
-    # (pkgs.androidenv.emulateApp {
-    #   name = "AndroidEmulator";
-    #   platformVersion = "34";
-    #   abiVersion = "x86_64"; # armeabi-v7a, mips, x86_64
-    #   systemImageType = "google_apis_playstore";
-    # })
-    # weston
     wl-clipboard
     libX11
     libX11.dev
-    # flutter
-    # dart
-    # cmake # require for flutter
-    # ninja # require for flutter
-    # clang # require for flutter
-    # pkg-config # require for flutter
-    # jdk21
-    # maven
     zlib
     pkgs-unstable.devenv
-    # Education
     # etc
     curl
     openssl
@@ -468,12 +456,7 @@
     baobab
     # wineWowPackages.stable
     # winetricks
-    # xorg.xkill
-    # ueberzug
-    ## Security Tool
-    # john
   ];
-  # programs.kdeconnect.enable = true;
   programs.obs-studio = {
     enable = true;
     package = pkgs.obs-studio.override { cudaSupport = true; };
@@ -482,41 +465,59 @@
   programs.nix-ld.libraries = with pkgs; [
     curl
     bash
+    vulkan-loader
+    stdenv.cc.cc.lib
+    zlib
+    glib
+    libX11
+    libXcursor
+    libXrandr
+    libXi
+    libXinerama
+    libXrender
+    libXext
+    libXxf86vm
+    libGL
+    libGLU
+    mesa
+    wayland
+    libxkbcommon
+    alsa-lib
   ];
   fonts.packages = with pkgs; [
+    morePerfectDosVga
+    nerd-fonts.symbols-only
     nerd-fonts.terminess-ttf
+    nerd-fonts._3270
     poppins
   ];
+  fonts.fontconfig.subpixel.rgba = "rgb";
+  fonts.fontconfig.localConf = ''
+    <?xml version="1.0"?>
+    <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+    <fontconfig>
+      <match target="font">
+        <test name="family" compare="eq">
+          <string>More Perfect DOS VGA</string>
+        </test>
+        <test name="pixelsize" compare="eq">
+          <double>16</double>
+        </test>
+        <edit name="antialias" mode="assign"><bool>false</bool></edit>
+        <edit name="hinting" mode="assign"><bool>false</bool></edit>
+      </match>
+      <match target="font">
+        <test name="family" compare="contains">
+          <string>Cozette</string>
+        </test>
+        <edit name="antialias" mode="assign"><bool>false</bool></edit>
+        <edit name="hinting" mode="assign"><bool>false</bool></edit>
+      </match>
+    </fontconfig>
+  '';
 
   # Enable docker with rootles
-  # virtualisation.docker = {
-  #   enable = true;
-  #   storageDriver = "overlay2";
-  #   daemon.settings = {
-  #     data-root = "/home/rizqirazkafi/1tb/ISO/docker";
-  #     # features = { cdi = true; };
-  #     # "default-runtime" = "nvidia";
-  #     # "runtimes" = {
-  #     #   "nvidia" = {
-  #     #     # "path" = "/run/current-system/sw/bin/nvidia-container-runtime";
-  #     #     "runtimeArgs" = [ ];
-  #     #   };
-  #     # };
-  #   };
-  #   # enableNvidia = true;
-  # };
-  # systemd.services.docker.wantedBy = lib.mkForce [ ];
-  # virtualisation.virtualbox = {
-  #   host = {
-  #     enable = true;
-  #     enableExtensionPack = true;
-  #   };
-  #   #   # guest = {
-  #   #   #   enable = true;
-  #   #   #   x11 = true;
-  #   #   # };
-  # };
-  # users.extraGroups.vboxusers.members = [ "rizqirazkafi" ];
+  users.extraGroups.vboxusers.members = [ "rizqirazkafi" ];
 
   # Swap capslock with Escape and Ctrl key
   services.interception-tools = {
@@ -532,22 +533,14 @@
   };
 
   services.udev.packages = with pkgs; [ gnome-settings-daemon ];
-  # services.vsftpd = {
-  #   enable = true;
-  #   localUsers = true;
-  #   writeEnable = true;
-  # };
 
   # List services that you want to enable:
 
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
-  # security.pam.sshAgentAuth.enable = true;
   # Open ports in the firewall.
-  #	networking.firewall.allowedTCPPorts = [ 22 ];
+  networking.firewall.allowedTCPPorts = [ 3923 ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
-  networking.firewall.enable = false;
+  networking.firewall.enable = true;
   # services.pipewire.wireplumber.enable = true;
   # Monitor network usage
   # services.vnstat.enable = true;
@@ -599,19 +592,12 @@
   # Fix password prompt for nm-applet
   services.gnome.gnome-keyring.enable = true;
   # Workarround for GNS3 ubridge
-  security.wrappers.ubridge = {
-    source = "/run/current-system/sw/bin/ubridge";
-    capabilities = "cap_net_admin,cap_net_raw=ep";
-    owner = "rizqirazkafi";
-    group = "users";
-    permissions = "u+rx,g+x";
-  };
-  # networking.vswitches = {
-  #   vs0 = { interfaces = { r1-r2 = { type = "internal"; }; }; };
+  # security.wrappers.ubridge = {
+  #   source = "${pkgs.ubridge}/bin/ubridge";
+  #   capabilities = "cap_net_admin,cap_net_raw=ep";
+  #   owner = "rizqirazkafi";
+  #   group = "users";
+  #   permissions = "u+rx,g+x";
   # };
-
-  networking.bridges = {
-
-  };
 
 }
